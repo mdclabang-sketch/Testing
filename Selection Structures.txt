@@ -1,0 +1,181 @@
+Exercises
+
+The number is odd or even or zero.
+
+#include <iostream>
+using namespace std;
+int main () {
+Int number;
+cout << “Enter a number: “;
+cin >> number;
+if (number < 0)
+cout << “The number is negative.” << endl;
+else if (number > 0)
+cout << “The number is positive.” << endl;
+else
+cout << “THe number is zero.” << endl;
+return 0;
+}
+
+Letter as Vowel or Consonant
+
+#include <iostream>
+using namespace std;
+int main() {
+char letter;
+cout << "Enter a letter: ";
+cin >> letter;
+if (!isalpha(letter)) {
+cout << "Invalid input." << endl;
+} else {
+if (letter == 'a' || letter == 'e' || letter == 'i' || letter == 'o' || letter == 'u' ||
+letter == 'A' || letter == 'E' || letter == 'I' || letter == 'O' || letter == 'U') {
+cout << "The letter is a vowel." << endl;
+} else {
+cout << "The letter is a consonant." << endl;
+}
+}
+return 0;
+}
+
+Color by letter
+
+#include <iostream>
+#include <string>
+using namespace std;
+int main() {
+char letter;
+cout << "Insert Letter: ";
+cin >> letter;
+letter = tolower(letter);
+if (letter == 'r') {
+cout << "Color is Red" << endl;
+}
+else if (letter == 'b') {
+cout << "Color is Blue" << endl;
+}
+else if (letter == 'y') {
+cout << "Color is Yellow" << endl;
+}
+else if (letter == 'g') {
+cout << "Color is Green" << endl;
+}
+else if (letter == 'o') {
+cout << "Color is Orange" << endl;
+}
+else if (letter == 'v') {
+cout << "Color is Violet" << endl;
+}
+else if (letter == 'bk') {
+cout << "Color is Black" << endl;
+}
+else if (letter == 'w') {
+cout << "Color is White" << endl;
+}
+else if (letter == 'c') {
+cout << "Color is Cyan" << endl;
+}
+else if (letter == 'p') {
+cout << "Color is Pink" << endl;
+}
+else {
+cout << "Color not found" << endl;
+}
+}
+
+Negative or positive.
+
+#include <iostream>
+using namespace std;
+int main() {
+int number;
+cout << "Enter a number: ";
+cin >> number;
+if (number % 2 == 0) {
+cout << "Number is even." << endl;
+}
+else {
+cout << "Number is even." << endl;
+}
+return 0;
+}
+
+
+Quiz
+
+Jackenpoy!
+
+#include <iostream>
+#include <string>
+using namespace std;
+int main() {
+string player1, player2;
+cout << "Welcome to Jackenpoy! \n";
+cout << "Battle each other to win! \n";
+cout << "Player 1, insert letter: ";
+cin >> player1;
+cout << "Player 2, insert letter: ";
+cin >> player2;
+for (char& c : player1) c = tolower(c);
+for (char& c : player2) c = tolower(c);
+if (player1 == player2) {
+cout << "It's a tie! Both players chose " << player1 << ".\n";
+} else if ((player1 == "r" && player2 == "s") ||
+(player1 == "p" && player2 == "r") ||
+(player1 == "s" && player2 == "p")) {
+cout << "Player 1 wins! " << player1 << " beats " << player2 << ".\n";
+} else if ((player2 == "r" && player1 == "s") ||
+(player2 == "p" && player1 == "r") ||
+(player2 == "s" && player1 == "p")) {
+cout << "Player 2 wins! " << player2 << " beats " << player1 << ".\n";
+} else {
+cout << "Invalid input! Please enter 'r', 'p', or 's'.\n";
+}
+return 0;
+}
+
+Numbers as words.
+#include <iostream>
+using namespace std;
+string convertTowords(int num) {
+string words = " ";
+if (num < 1 || num > 3000) {
+return "Number out of range";
+}
+string ones [] = {" ", "One", "Two", "Three", "Four", "Five", "Six", "Seven", "Eight", "Nine"};
+string teens [] = {"Ten", "Eleven", "Twelve", "Thirteen", "Fourteen", "Fifteen", "Sixteen",
+"Seventeen", "Eighteen", "Nineteen"};
+string tens[] = {" ", " ", "Twenty", "Thirty", "Forty", "Fifty", "Sixty", "Seventy", "Eighty",
+"Ninety"};
+if (num >= 1000) {
+int thousands = num / 1000;
+words += ones[thousands] + " Thousand ";
+num %= 1000;
+}
+if (num >= 100) {
+int hundreds = num / 100;
+words += ones[hundreds] + " Hundred ";
+num %= 100;
+}
+if (num >= 20) {
+int t = num / 10;
+words += tens[t] + " ";
+num %= 10;
+}
+else if (num >= 10) {
+words += teens[num - 10] + " ";
+num = 0;
+}
+if (num > 0) {
+words += ones[num] + " ";
+}
+return words;
+}
+int main() {
+int number;
+cout << "Insert number between 1 and 3000: ";
+cin >> number;
+string result = convertTowords(number);
+cout << "In words: " << result << endl;
+return 0;
+}
